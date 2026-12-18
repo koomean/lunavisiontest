@@ -1,0 +1,33 @@
+{
+  "name": "lunavisiontest",
+  "version": "1.0.0",
+  "description": "คู่มือจำลองขั้นตอนการทดสอบ LunaV แบบสามมิติ",
+  "scripts": {
+    "test": "node tests/check.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1",
+    "render": "node tests/render.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/koomean/lunavisiontest.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/koomean/lunavisiontest/issues"
+  },
+  "homepage": "https://github.com/koomean/lunavisiontest#readme",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/noto-sans-thai": "^5.3.1",
+    "lucide": "^1.94.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.1",
+    "vite": "^8.4.4"
+  }
+}
