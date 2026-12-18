@@ -26,6 +26,13 @@ try {
     const encoded=await page.evaluate(s=>{window.renderGuide.show(s,-1,false,true); return window.renderGuide.snapshot()},step)
     await writeFile('public/scenes/'+step.id+'.webp',Buffer.from(encoded.split(',')[1],'base64'))
     console.log(step.id,encoded.length)
+    if(step.id==='reading'){
+      const english=await page.evaluate(s=>{
+        window.renderGuide.localize(s,'en')
+        return window.renderGuide.snapshot()
+      },step)
+      await writeFile('public/scenes/reading-en.webp',Buffer.from(english.split(',')[1],'base64'))
+    }
     if(step.id==='room')await page.screenshot({path:'.checks/room.png'})
   }
 }finally{

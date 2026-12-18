@@ -269,7 +269,11 @@ function arrangements(surface) {
   sign.rotation.y=-1.04
   box(sign,'#909cb3',0,.06,0,.86,.12,.35,.035)
   box(sign,blue,0,.484,0,1.25,.73,.085,.04)
-  decal(sign,0,.47,.048,1.09,.53,'ห้องสมุด',168,'#ffffff')
+  const signs={
+    th:decal(sign,0,.47,.048,1.09,.53,'ห้องสมุด',168,'#ffffff'),
+    en:decal(sign,0,.47,.048,1.09,.53,'Library',168,'#ffffff')
+  }
+  signs.en.visible=false
   const pc=group(kit.close,.23,0,-.2)
   pc.rotation.y=-.43
   box(pc,'#9baecb',0,.032,0,1.11,.062,.73,.026)
@@ -281,12 +285,12 @@ function arrangements(surface) {
   box(screen,'#b0cfff',0,0,.029,1.035,.651,.01)
   for(let i=0;i<3;i++)box(screen,milk,-.038,.161-.14*i,.041,.68-i*.08,.064,.012)
   form(kit.close,-.59,.2,.03,false).scale.setScalar(.74)
-  return kit
+  return {kit,signs}
 }
 
 export function buildRoom(scene) {
   const surface=room(scene)
-  const kit=arrangements(surface)
+  const {kit,signs}=arrangements(surface)
   const participant=makePerson('participant'), researcher=makePerson('researcher')
   add(scene,participant.group,-1.06,0,.99).rotation.y=1.72
   add(scene,researcher.group,-.54,0,-1.05).rotation.y=.13
@@ -313,5 +317,9 @@ export function buildRoom(scene) {
     if(participant.phone?.visible) anchors.phone=participant.phone.getWorldPosition(new T.Vector3()).toArray()
     anchors.paper= id==='close'?[.78,1.2,.4]:[1,1.2,.2]
   }
-  return {anchors,configure,participant,researcher}
+  function setLanguage(language){
+    signs.th.visible=language==='th'
+    signs.en.visible=language==='en'
+  }
+  return {anchors,configure,participant,researcher,setLanguage}
 }

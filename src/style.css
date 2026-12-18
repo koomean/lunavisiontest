@@ -226,3 +226,112 @@ dialog::backdrop{background:#121e3b83;backdrop-filter:blur(6px)}
 .expanded #caption{width:min(90%,660px)}
 .expanded #caption span{display:block;margin-top:4px;font-size:.93rem;font-weight:480}
 @media(max-height:490px){.expanded #caption span{display:none}}
+
+/* Compact controls use native menus so the same options work with touch and a keyboard. */
+.preferences,.preference{display:flex;align-items:center;gap:8px}
+.preference{
+  position:relative;justify-content:center;height:40px;min-width:42px;padding:0 10px;
+  color:#33405c;border:1px solid var(--line);border-radius:10px;font-size:.86rem;font-weight:720;
+}
+.preference svg{width:18px;height:18px}
+.preference svg:last-of-type:not(:only-child){width:14px;height:14px}
+.preference select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;font:inherit;font-size:16px}
+.preference:has(select:focus-visible){outline:3px solid #2248cc;outline-offset:3px}
+.preference:hover,#font:hover{background:var(--pale)}
+.lesson-head{flex-wrap:wrap}
+footer span span{display:inline}
+:lang(en) .beat{line-height:1.46}
+:lang(en) .beat strong{line-height:1.36;margin-bottom:4px}
+:lang(en) #intro,:lang(en) #hint{line-height:1.5}
+:lang(en) #body{line-height:1.65;overflow-wrap:anywhere}
+:lang(en) .step-nav button{font-weight:710}
+@media(max-width:1080px){
+  nav{gap:16px}
+  .large .head-title{display:none}
+}
+@media(max-width:960px){
+  #help span{display:none}
+  #help{width:32px}
+}
+@media(max-width:730px){
+  nav{gap:12px}
+  .preferences{gap:6px}
+  .preference{padding:0 8px;gap:6px}
+  #guide span{display:none}
+  #guide{min-width:32px}
+}
+@media(max-width:580px){
+  .preferences{gap:5px}
+  .preference{height:36px;min-width:36px;padding:0 7px;font-size:.78rem;gap:5px}
+  nav{gap:7px}
+  .preference svg:last-of-type:not(:only-child){display:none}
+  #font{height:36px;padding:0 5px}
+  :lang(en) .story-top{column-gap:7px}
+}
+@media(max-width:410px){
+  .preference>svg{display:none}
+  .preference{padding:0 5px}
+  nav{gap:5px}
+  .brand{font-size:1.26rem}
+  .brand img{width:28px;height:28px}
+}
+@media(max-width:360px){
+  nav{gap:3px}
+  .preferences{gap:4px}
+  .brand{font-size:1.2rem}
+  .large .brand{font-size:18px}
+  #font{padding:0 3px}
+  #guide,#help{min-width:28px;width:28px}
+  .large .preference{font-size:14px}
+}
+
+/* Deep blue surrounds keep the room clearly lit against the dark interface. */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --ink:#f0f4ff;--body:#c4cfe3;--muted:#a8b8d0;--blue:#3a60dd;
+  --line:#33425e;--pale:#26375a;--surface:#151f33;--accent:#a2bcff;
+  background:#0c1322;
+}
+[data-theme=dark] :is(header,#lesson,.card,dialog,.scroll button,#close){
+  background:var(--surface);border-color:var(--line)
+}
+[data-theme=dark] :is(.brand,nav button,nav button svg,.preference,.head-title){color:var(--ink);border-color:var(--line)}
+[data-theme=dark] :is(#step-label,#all,#read,#labels[aria-pressed=true],#details:hover,#font[aria-pressed=true],.beat:is(:hover,[aria-pressed=true]) strong,#body small){color:var(--accent)}
+[data-theme=dark] button:disabled{color:#92a2bf}
+[data-theme=dark] button:hover:not(:disabled){color:#d9e5ff}
+[data-theme=dark] :is(button,a,[tabindex="0"]):focus-visible,
+[data-theme=dark] .preference:has(select:focus-visible){outline-color:#a8c4ff}
+[data-theme=dark] .brand img{filter:brightness(1.35) saturate(.88)}
+[data-theme=dark] #viewer{background:#1d2b45;box-shadow:inset 0 0 0 1px #3a4d6e}
+[data-theme=dark] .view-bg{
+  background-image:radial-gradient(#8eacdd33 .9px,transparent 1.2px),radial-gradient(ellipse at 37% 32%,#334765 0%,#23334f 59%,#192840);
+}
+[data-theme=dark] :is(#world canvas,#still,.preview img){filter:brightness(.82) saturate(.94)}
+[data-theme=dark] :is(.round,.switch,.tools,#fallback){
+  background:#101b30;border-color:#445778;box-shadow:0 3px 16px #040e2245
+}
+[data-theme=dark] :is(.round,.switch button,.tools button){color:#e3ecff}
+[data-theme=dark] :is(.round,.tools button):hover{background:#304261}
+[data-theme=dark] .switch button[aria-pressed=true]{color:white}
+[data-theme=dark] .tools button+button::before{background:var(--line)}
+[data-theme=dark] #play{background:#e4edff;color:#11213f;border-color:#d0deff}
+[data-theme=dark] #play:hover{background:#fff}
+[data-theme=dark] .drag{color:#e0e8fd;background:#162541e8;border-radius:15px;padding:5px 10px}
+[data-theme=dark] #progress b{background:var(--line)}
+[data-theme=dark] #progress .passed{background:#86a9ff}
+[data-theme=dark] .beat b{color:#bfd0ff;background:var(--pale)}
+[data-theme=dark] .beat:is(:hover,[aria-pressed=true]) b{color:white;background:var(--blue)}
+[data-theme=dark] #hint{background:#33291f;border-color:#60492d;color:#ffe0a1}
+[data-theme=dark] #hint svg{color:#ffbc59}
+[data-theme=dark] .step-nav button:disabled{background:#192439;border-color:#2e3c57}
+[data-theme=dark] #next:hover{background:#3155c8}
+[data-theme=dark] .preview{background:#263b59}
+[data-theme=dark] .preview b{background:#1b2942;color:#f4f7ff}
+[data-theme=dark] .card[aria-current=step]{color:#d5e1ff;background:var(--pale);border-color:#8dafff;box-shadow:0 0 0 1.4px #8dafff}
+[data-theme=dark] .card[aria-current=step] b{background:var(--blue);color:white}
+[data-theme=dark] .card:hover{border-color:var(--accent)}
+[data-theme=dark] dialog{border:1px solid var(--line)}
+[data-theme=dark] dialog::backdrop{background:#030815a6}
+[data-theme=dark] :is(#tabs,#body section+section){border-color:var(--line)}
+[data-theme=dark] #body{color:var(--body)}
+[data-theme=dark] #body li::marker{color:var(--accent)}

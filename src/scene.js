@@ -33,7 +33,7 @@ export function mountScene(host, markers, onView) {
   const fill=new T.DirectionalLight(0xe0eeff,1.04)
   fill.position.set(4,4,1)
   scene.add(new T.HemisphereLight(0xfffbff,0xffe6e5,1.76),light,fill)
-  const {anchors,configure,participant,researcher}=buildRoom(scene)
+  const {anchors,configure,participant,researcher,setLanguage}=buildRoom(scene)
   host.prepend(canvas)
   let width=0,height=0,step,current=[...poses.room],desired=[...current],top=false
   let active=-1,playing=false,start=0,frame,last=0,manual=false,noLabels=false
@@ -55,6 +55,8 @@ export function mountScene(host, markers, onView) {
     if(show){
       const origin=participant.phone.getWorldPosition(v()).add(v(.04,.106,0))
       const dest=v(...anchors.target)
+      // Keep the line of sight clear of the letters on both versions of the sign.
+      if(id==='reading')dest.y-=.22
       dest.x-=id==='distance'||id==='alert'?.34:id==='reading'?0:.105
       const delta=dest.clone().sub(origin)
       const end=origin.clone().lerp(dest,progress)
@@ -229,6 +231,12 @@ export function mountScene(host, markers, onView) {
     const cmd={ArrowLeft:()=>rotate(-.15,0),ArrowRight:()=>rotate(.15,0),ArrowDown:()=>rotate(0,-.12),ArrowUp:()=>rotate(0,.12),'+':()=>zoom(.84),'=':()=>zoom(.84),'-':()=>zoom(1.18),Home:()=>reset()}[e.key]
     if(cmd){e.preventDefault();cmd()}
   }
-  return {show,zoom,reset,dispose(){playing=false;observer.disconnect();cancelAnimationFrame(frame);host.onkeydown=null;renderer.dispose()},labels(on){noLabels=!on;request()},pause(){playing=false;request()},
+  function localize(translatedStep,language){
+    // The camera and playback stay put when only the displayed language changes.
+    if(step)step=translatedStep
+    setLanguage(language)
+    request()
+  }
+  return {show,zoom,reset,localize,dispose(){playing=false;observer.disconnect();cancelAnimationFrame(frame);host.onkeydown=null;renderer.dispose()},labels(on){noLabels=!on;request()},pause(){playing=false;request()},
     snapshot(){current=[...desired];cancelAnimationFrame(frame);draw();return canvas.toDataURL('image/webp',.92)}}
 }

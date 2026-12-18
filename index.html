@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f7fc">
+<meta name="theme-color" content="#f6f8fc">
+<script>
+  // Apply the saved palette before the first paint, even while the 3D code is loading.
+  (() => {
+    const html = document.documentElement
+    try {
+      for (const key of ['language', 'theme']) {
+        html.dataset[key + 'Choice'] = localStorage.getItem('lunavisiontest.' + key) || 'auto'
+      }
+    } catch { /* Storage may be disabled. Follow this device. */ }
+    const mode = html.dataset.themeChoice
+    html.dataset.theme = mode === 'light' || mode === 'dark' ? mode :
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  })()
+</script>
+<style>html[data-theme="dark"]{background:#0c1322;color-scheme:dark}</style>
 <meta name="description" content="สำรวจห้องจำลองการทดสอบ LunaV แบบ 3 มิติ ตั้งแต่การเตรียมห้องและขอความยินยอม จนถึงการเก็บรักษาข้อมูลและแจ้งปิดโครงการ">
 <title>ห้องจำลองการทดสอบ • LunaV</title>
 <link rel="icon" href="./moon.svg">
@@ -11,47 +26,67 @@
 <body>
 <header>
  <div class="wrap header">
-   <a href="#room" class="brand" aria-label="LunaV กลับขั้นแรก"><img width="42" height="42" src="./moon.svg" alt="">LunaV</a>
-   <span class="head-title">ห้องจำลองการทดสอบ</span>
+   <a href="#room" class="brand" data-name="home"><img width="42" height="42" src="./moon.svg" alt="">LunaV</a>
+   <span class="head-title" data-text="app"></span>
    <nav>
-     <button id="guide" aria-label="คู่มือจริยธรรม"><i data-lucide="book-open"></i><span>คู่มือจริยธรรม</span></button>
-     <button id="help" aria-label="วิธีใช้งาน"><i data-lucide="circle-help"></i><span>วิธีใช้งาน</span></button>
-     <button id="font" aria-label="ก+ เพิ่มขนาดตัวอักษร" aria-pressed="false">ก<span>+</span></button>
+     <button id="guide" data-name="guide"><i data-lucide="book-open"></i><span data-text="guide"></span></button>
+     <button id="help" data-name="help"><i data-lucide="circle-help"></i><span data-text="help"></span></button>
+     <div class="preferences">
+       <button id="font" aria-pressed="false"></button>
+       <label class="preference">
+         <span id="theme-icon" aria-hidden="true"></span>
+         <select id="theme" data-name="theme">
+           <option value="auto" data-text="systemTheme"></option>
+           <option value="light" data-text="light"></option>
+           <option value="dark" data-text="dark"></option>
+         </select>
+       </label>
+       <label class="preference">
+         <i data-lucide="globe"></i><span id="current-language" aria-hidden="true"></span>
+         <i data-lucide="chevron-down"></i>
+         <select id="language" data-name="language">
+           <option value="auto" data-text="systemLanguage"></option>
+           <option value="th" lang="th">ไทย</option>
+           <option value="en" lang="en">English</option>
+         </select>
+       </label>
+     </div>
    </nav>
  </div>
 </header>
 <main class="wrap">
- <section class="workspace" aria-label="บทเรียนแบบโต้ตอบ">
-   <div id="viewer" role="region" aria-label="ห้องจำลอง 3 มิติ">
+ <section class="workspace" data-name="interactive">
+   <div id="viewer" role="region" data-name="viewer">
      <div class="view-bg"></div>
-     <div id="world" tabindex="0" role="group" aria-label="ลากเพื่อหมุนภาพ หรือใช้ปุ่มลูกศรเพื่อหมุน และบวกลบเพื่อซูม">
+     <div id="world" tabindex="0" role="group">
         <img id="still" alt="" hidden>
         <div id="markers"></div>
      </div>
      <div class="camera-bar">
       <div class="switch controls3d">
-        <button id="perspective" aria-pressed="true"><i data-lucide="box"></i>3 มิติ</button>
-        <button id="above" aria-pressed="false"><i data-lucide="layers-2"></i>มุมบน</button>
+        <button id="perspective" aria-pressed="true"><i data-lucide="box"></i><span data-text="view3d"></span></button>
+        <button id="above" aria-pressed="false"><i data-lucide="layers-2"></i><span data-text="topView"></span></button>
       </div>
-      <span id="fallback" hidden>ภาพประกอบ 3 มิติ</span>
-      <button class="round" id="expand" aria-label="ขยายมุมมอง" title="ขยายมุมมอง"><i data-lucide="maximize"></i></button>
+      <span id="fallback" hidden data-text="fallback"></span>
+      <button class="round" id="expand" data-name="expand" data-tooltip><i data-lucide="maximize"></i></button>
      </div>
      <div class="tools controls3d">
-       <button id="in" aria-label="ซูมเข้า" title="ซูมเข้า"><i data-lucide="plus"></i></button>
-       <button id="out" aria-label="ซูมออก" title="ซูมออก"><i data-lucide="minus"></i></button>
-       <button id="reset" aria-label="คืนมุมมองเริ่มต้น" title="คืนมุมมองเริ่มต้น"><i data-lucide="rotate-ccw"></i></button>
+       <button id="in" data-name="zoomIn" data-tooltip><i data-lucide="plus"></i></button>
+       <button id="out" data-name="zoomOut" data-tooltip><i data-lucide="minus"></i></button>
+       <button id="reset" data-name="reset" data-tooltip><i data-lucide="rotate-ccw"></i></button>
      </div>
      <div id="caption" role="status" hidden><strong></strong><span></span></div>
      <div class="viewer-base">
-       <button id="play"><i data-lucide="play"></i>เล่นตัวอย่าง</button>
-       <span class="drag controls3d"><i data-lucide="move-3d"></i>ลากเพื่อหมุน</span>
-       <button id="labels" class="round controls3d" aria-label="แสดงหรือซ่อนจุดอธิบาย" title="แสดงหรือซ่อนจุดอธิบาย" aria-pressed="true"><i data-lucide="map-pin"></i></button>
+       <button id="play"></button>
+       <span class="drag controls3d"><i data-lucide="move-3d"></i><span data-text="drag"></span></span>
+       <button id="labels" class="round controls3d" data-name="labels" data-tooltip aria-pressed="true"><i data-lucide="map-pin"></i></button>
      </div>
    </div>
    <article id="lesson" aria-labelledby="title">
      <div class="lesson-head">
        <span id="step-label"></span>
-       <button id="details" title="ดูเอกสารอ้างอิงสำหรับขั้นนี้"><i data-lucide="book-marked"></i><span id="pages"></span></button>
+       <button id="read" hidden><i data-lucide="volume-2"></i></button>
+       <button id="details"><i data-lucide="book-marked"></i><span id="pages"></span></button>
      </div>
      <div id="progress" aria-hidden="true"></div>
      <h1 id="title" tabindex="-1" aria-live="polite"></h1>
@@ -59,31 +94,31 @@
      <div id="beats"></div>
      <div id="hint"><i data-lucide="shield-check"></i><span></span></div>
      <div class="step-nav">
-       <button id="prev"><i data-lucide="arrow-left"></i>ย้อนกลับ</button>
+       <button id="prev"><i data-lucide="arrow-left"></i><span data-text="prev"></span></button>
        <button id="next"></button>
      </div>
    </article>
  </section>
  <section id="story" aria-labelledby="story-head">
    <div class="story-top">
-     <h2 id="story-head">ลำดับการทดสอบ</h2>
-     <span class="duration"><i data-lucide="clock-3"></i>รวม 20–45 นาที</span>
-     <button id="all"><i data-lucide="layout-grid"></i>ดูทั้งหมด</button>
+     <h2 id="story-head" data-text="story"></h2>
+     <span class="duration"><i data-lucide="clock-3"></i><span data-text="duration"></span></span>
+     <button id="all"><i data-lucide="layout-grid"></i><span data-text="all"></span></button>
      <div class="scroll">
-       <button id="back" aria-label="เลื่อนไปทางซ้าย"><i data-lucide="chevron-left"></i></button>
-       <button id="forward" aria-label="เลื่อนไปทางขวา"><i data-lucide="chevron-right"></i></button>
+       <button id="back" data-name="left"><i data-lucide="chevron-left"></i></button>
+       <button id="forward" data-name="right"><i data-lucide="chevron-right"></i></button>
      </div>
    </div>
    <div id="strip"></div>
  </section>
- <footer><span><i data-lucide="info"></i>ฉากและลำดับเป็นตัวอย่างเพื่อการเรียนรู้ ไม่แสดงผลทดสอบจริง และไม่เก็บคำตอบของผู้เข้าชม</span><button id="cert">REC 69.0903-134-8256</button></footer>
+ <footer><span><i data-lucide="info"></i><span data-text="footer"></span></span><button id="cert">REC 69.0903-134-8256</button></footer>
 </main>
 <dialog id="modal" aria-labelledby="modal-title">
-  <div class="modal-head"><h2 id="modal-title"></h2><button aria-label="ปิด" id="close"><i data-lucide="x"></i></button></div>
+  <div class="modal-head"><h2 id="modal-title"></h2><button data-name="close" id="close"><i data-lucide="x"></i></button></div>
   <div id="tabs"></div>
   <div id="body" tabindex="0"></div>
 </dialog>
-<noscript>โปรดเปิด JavaScript เพื่อสำรวจห้องจำลองและอ่านคู่มือ</noscript>
+<noscript>โปรดเปิด JavaScript เพื่อสำรวจห้องจำลองและอ่านคู่มือ<br><span lang="en">Enable JavaScript to explore the 3D room and read the guide.</span></noscript>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
