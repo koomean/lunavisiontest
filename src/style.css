@@ -26,6 +26,12 @@ header{background:#fff;border-bottom:1px solid #e3e7f1}
 nav{margin-left:auto;gap:clamp(16px,2.1vw,36px)}
 nav button{font-size:.95rem;color:#33405c;min-height:40px}
 nav button svg{color:#526283}
+#main-site{
+  color:var(--accent,#254bc6);background:var(--pale);border-radius:10px;
+  min-height:40px;padding:0 13px;gap:7px;white-space:nowrap;font-size:.95rem;
+}
+#main-site svg{width:17px;height:17px}
+#main-site:hover{box-shadow:inset 0 0 0 1px currentColor}
 #font{border:1px solid var(--line);padding:0 11px;gap:1px;font-size:1.06rem;min-width:45px}
 #font span{font-weight:800;font-size:.84rem}
 #font[aria-pressed=true]{background:var(--pale);color:var(--blue)}
@@ -264,12 +270,17 @@ footer span span{display:inline}
   #guide{min-width:32px}
 }
 @media(max-width:580px){
+  #main-site{min-height:36px;padding:0 9px;font-size:.84rem;gap:5px}
   .preferences{gap:5px}
   .preference{height:36px;min-width:36px;padding:0 7px;font-size:.78rem;gap:5px}
   nav{gap:7px}
   .preference svg:last-of-type:not(:only-child){display:none}
   #font{height:36px;padding:0 5px}
   :lang(en) .story-top{column-gap:7px}
+}
+@media(max-width:510px){
+  #main-site{width:36px;padding:0}
+  #main-site span{display:none}
 }
 @media(max-width:410px){
   .preference>svg{display:none}
@@ -278,14 +289,20 @@ footer span span{display:inline}
   .brand{font-size:1.26rem}
   .brand .brand-icon{width:28px;height:28px}
 }
-@media(max-width:360px){
+@media(max-width:375px){
   nav{gap:3px}
+  #main-site{width:30px}
   .preferences{gap:4px}
-  .brand{font-size:1.2rem}
+  .brand{gap:3px;font-size:1.2rem}
   .large .brand{font-size:18px}
   #font{padding:0 3px}
   #guide,#help{min-width:28px;width:28px}
   .large .preference{font-size:14px}
+}
+
+@media(max-width:335px){
+  .brand,.large .brand{font-size:17px}
+  .brand .brand-icon{width:24px;height:24px}
 }
 
 /* Deep blue surrounds keep the room clearly lit against the dark interface. */

@@ -58,6 +58,21 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.locator('#next').click({trial: true})
   }
+  const mainSite = 'https://lunavision.koomean.com/'
+  async function expectMainSite(page, label, notice) {
+    const link = page.locator('header a#main-site')
+    assert.ok(await link.isVisible())
+    assert.equal(await link.getAttribute('href'), mainSite)
+    assert.equal(await link.getAttribute('target'), '_blank')
+    const rel = (await link.getAttribute('rel')).split(/\s+/)
+    assert.ok(rel.includes('noopener') && rel.includes('noreferrer'))
+    assert.match(await link.textContent(), label)
+    for (const attribute of ['aria-label', 'title']) {
+      const value = await link.getAttribute(attribute)
+      assert.match(value, label)
+      assert.match(value, notice)
+    }
+  }
 
   const desktop = await visit()
   await expectOpen(desktop, /skip/i)
@@ -75,6 +90,7 @@ try {
   await expectOpen(mobile, /ข้าม/)
   await mobile.locator('#luna-intro').waitFor({state: 'hidden', timeout: 8000})
   await expectReady(mobile)
+  await expectMainSite(mobile, /เว็บหลัก/, /แท็บใหม่/)
   await mobile.tap('footer #intro-replay')
   await expectOpen(mobile, /ข้าม/)
   await mobile.emulateMedia({reducedMotion: 'reduce'})
@@ -90,6 +106,22 @@ try {
   await expectReady(linked, '#reading')
   const title = steps.find(step => step.id === 'reading').title
   assert.equal(await linked.innerText('#title'), title)
+  await expectMainSite(linked, /main site/i, /new tab/i)
+  await linked.context().route(mainSite, route => route.fulfill({
+    contentType: 'text/html', body: '<title>LunaV test page</title>'
+  }))
+  const originalURL = linked.url()
+  const [tab] = await Promise.all([
+    linked.context().waitForEvent('page', {timeout: 5000}),
+    linked.click('#main-site')
+  ])
+  await tab.waitForLoadState('domcontentloaded')
+  assert.equal(tab.url(), mainSite)
+  assert.equal(await tab.title(), 'LunaV test page')
+  assert.ok(await tab.evaluate(() => window.opener === null && document.referrer === ''))
+  await tab.close()
+  assert.equal(linked.url(), originalURL)
+  assert.equal(await linked.innerText('#title'), title)
   await linked.click('footer #intro-replay')
   await expectOpen(linked, /skip/i)
   await linked.keyboard.press('Escape')
@@ -104,7 +136,7 @@ try {
   await reduced.close()
 
   assert.deepEqual(errors, [])
-  console.log('Passed LunaV branding, first visit, skip, replay, deep links and reduced motion on desktop and mobile.')
+  console.log('Passed LunaV branding, intro, main-site link, deep links and reduced motion on desktop and mobile.')
 } finally {
   await Promise.all([browser?.close(), server?.close()])
 }

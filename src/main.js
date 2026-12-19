@@ -4,12 +4,12 @@ import './style.css'
 import {setupIntro} from './intro.js'
 import { createIcons, BookOpen, CircleHelp, Box, Layers2, Maximize, Minimize, Plus, Minus, RotateCcw,
   Play, Pause, Move3d, MapPin, BookMarked, ShieldCheck, ArrowLeft, ArrowRight, Clock3, LayoutGrid,
-  ChevronLeft, ChevronRight, Info, X, Volume2, Square, Sun, Moon, Globe, ChevronDown } from 'lucide'
+  ChevronLeft, ChevronRight, Info, X, Volume2, Square, Sun, Moon, Globe, ChevronDown, ExternalLink } from 'lucide'
 import {translations} from './ui.js'
 
 const $=id=>document.getElementById(id)
 const icons={BookOpen,CircleHelp,Box,Layers2,Maximize,Minimize,Plus,Minus,RotateCcw,Play,Pause,Move3d,MapPin,
- BookMarked,ShieldCheck,ArrowLeft,ArrowRight,Clock3,LayoutGrid,ChevronLeft,ChevronRight,Info,X,Volume2,Square,Sun,Moon,Globe,ChevronDown}
+ BookMarked,ShieldCheck,ArrowLeft,ArrowRight,Clock3,LayoutGrid,ChevronLeft,ChevronRight,Info,X,Volume2,Square,Sun,Moon,Globe,ChevronDown,ExternalLink}
 const drawIcons=()=>createIcons({icons,attrs:{'aria-hidden':'true'}})
 const icon=name=>'<i data-lucide="'+name+'"></i>'
 const pressed=(id,on)=>$(id).setAttribute('aria-pressed',String(on))
