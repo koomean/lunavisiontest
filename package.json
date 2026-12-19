@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "คู่มือจำลองขั้นตอนการทดสอบ LunaV แบบสามมิติ",
   "scripts": {
-    "test": "node tests/check.mjs",
+    "test": "node tests/check.mjs && node tests/intro.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "vite build --base=./",
     "preview": "vite preview --host 127.0.0.1",

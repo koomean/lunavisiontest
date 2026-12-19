@@ -1,6 +1,7 @@
 import '@fontsource-variable/noto-sans-thai/index.css'
 import '@fontsource-variable/manrope/index.css'
 import './style.css'
+import {setupIntro} from './intro.js'
 import { createIcons, BookOpen, CircleHelp, Box, Layers2, Maximize, Minimize, Plus, Minus, RotateCcw,
   Play, Pause, Move3d, MapPin, BookMarked, ShieldCheck, ArrowLeft, ArrowRight, Clock3, LayoutGrid,
   ChevronLeft, ChevronRight, Info, X, Volume2, Square, Sun, Moon, Globe, ChevronDown } from 'lucide'
@@ -204,7 +205,7 @@ function expand(){
 }
 $('expand').onclick=expand
 window.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!modal.open){
+  if(e.key==='Escape'&&!modal.open&&!$('luna-intro').open){
     if(expanded)expand()
     else {pause();highlight(-1);speakStop()}
   }
@@ -323,6 +324,7 @@ for(const key of ['language','theme']){
 darkMode.addEventListener('change',updateTheme)
 window.addEventListener('languagechange',updateLanguage)
 updateLanguage()
+setupIntro(reduced,()=>{pause();speakStop()})
 function fallback(){
   scene?.dispose()
   scene=null

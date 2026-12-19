@@ -16,17 +16,34 @@
     const mode = html.dataset.themeChoice
     html.dataset.theme = mode === 'light' || mode === 'dark' ? mode :
       (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+
+    // Cover the unfinished layout while the first-visit module loads.
+    if (location.hash || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return
+    try { if (sessionStorage.getItem('lunavisiontest.intro-seen')) return } catch { /* Optional. */ }
+    html.classList.add('intro-pending')
+    setTimeout(() => html.classList.remove('intro-pending'), 4000)
   })()
 </script>
-<style>html[data-theme="dark"]{background:#0c1322;color-scheme:dark}</style>
+<style>
+  html[data-theme="dark"]{background:#0c1322;color-scheme:dark}
+  .intro-pending::after{content:"";position:fixed;inset:0;z-index:1000;background:#f5f7fb}
+  .intro-pending[data-theme="dark"]::after{background:#080f20}
+</style>
 <meta name="description" content="สำรวจห้องจำลองการทดสอบ LunaV แบบ 3 มิติ ตั้งแต่การเตรียมห้องและขอความยินยอม จนถึงการเก็บรักษาข้อมูลและแจ้งปิดโครงการ">
 <title>ห้องจำลองการทดสอบ • LunaV</title>
-<link rel="icon" href="./moon.svg">
+<link rel="icon" href="./lunav.svg">
 </head>
 <body>
 <header>
  <div class="wrap header">
-   <a href="#room" class="brand" data-name="home"><img width="42" height="42" src="./moon.svg" alt="">LunaV</a>
+   <a href="#room" class="brand" data-name="home">
+     <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+       <path d="M26 19.1A12 12 0 0 1 12.9 6 12 12 0 1 0 26 19.1Z"/>
+       <path d="m23 3 .9 3.1L27 7l-3.1.9L23 11l-.9-3.1L19 7l3.1-.9Z"/>
+     </svg>
+     <span>LunaV<span class="brand-dot">.</span></span>
+   </a>
    <span class="head-title" data-text="app"></span>
    <nav>
      <button id="guide" data-name="guide"><i data-lucide="book-open"></i><span data-text="guide"></span></button>
@@ -111,8 +128,44 @@
    </div>
    <div id="strip"></div>
  </section>
- <footer><span><i data-lucide="info"></i><span data-text="footer"></span></span><button id="cert">REC 69.0903-134-8256</button></footer>
+ <footer>
+   <span><i data-lucide="info"></i><span data-text="footer"></span></span>
+   <button id="intro-replay" hidden><i data-lucide="rotate-ccw"></i><span data-text="replayIntro"></span></button>
+   <button id="cert">REC 69.0903-134-8256</button>
+ </footer>
 </main>
+<dialog id="luna-intro" data-name="introLabel">
+  <div class="intro-sky" aria-hidden="true">
+    <div class="orbit"></div>
+    <div class="intro-caption"><i data-lucide="box"></i><span data-text="app"></span></div>
+  </div>
+  <div class="intro-stage" aria-hidden="true">
+    <div class="intro-logo">
+      <div class="intro-word">
+        <span>LunaV</span><span class="suffix">ision<svg class="strike" viewBox="0 0 184 52" fill="none">
+          <defs>
+            <linearGradient id="lacquer" x2="1" y2="0">
+              <stop stop-color="#9e1925"/><stop offset=".35" stop-color="#ff7062"/>
+              <stop offset=".53" stop-color="#f4483d"/><stop offset="1" stop-color="#a11024"/>
+            </linearGradient>
+          </defs>
+          <path class="ink" d="M4 33 Q35 22 89 20 T178 17 Q165 21 80 31 T18 40 Q77 29 176 27"
+            pathLength="1" stroke="#ee4b46" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+          <g class="nib">
+            <g transform="rotate(32)">
+              <path d="M-2-9 0 0 2-9" fill="#ed3b36"/>
+              <path d="M-6-22-2-7H2L6-22Z" fill="#abb1be"/>
+              <rect x="-7" y="-132" width="14" height="111" rx="3" fill="url(#lacquer)"/>
+              <path d="M-7-117H7M-7-26H7" stroke="#f8d498" stroke-width="3"/>
+              <path d="M4-126Q10-126 10-120V-87" stroke="#e6cea1" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg></span><span class="brand-dot">.</span>
+      </div>
+    </div>
+  </div>
+  <button id="skip-intro" autofocus><span data-text="skipIntro"></span><i data-lucide="arrow-right"></i></button>
+</dialog>
 <dialog id="modal" aria-labelledby="modal-title">
   <div class="modal-head"><h2 id="modal-title"></h2><button data-name="close" id="close"><i data-lucide="x"></i></button></div>
   <div id="tabs"></div>

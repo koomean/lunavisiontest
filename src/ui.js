@@ -6,6 +6,7 @@ import { reference as referenceEN } from './reference.en.js'
 export const translations = {
   th: {
     steps: stepsTH, reference: referenceTH,
+    introLabel:'อินโทร LunaV', skipIntro:'ข้าม', replayIntro:'เล่นอินโทรอีกครั้ง',
     app:'ห้องจำลองการทดสอบ', title:'ห้องจำลองการทดสอบ LunaV',
     description:'สำรวจห้องจำลองการทดสอบ LunaV แบบ 3 มิติ ตั้งแต่การเตรียมห้องและขอความยินยอม จนถึงการเก็บรักษาข้อมูลและแจ้งปิดโครงการ',
     home:'LunaV กลับขั้นแรก', guide:'คู่มือจริยธรรม', help:'วิธีใช้งาน',
@@ -35,6 +36,7 @@ export const translations = {
   },
   en: {
     steps: stepsEN, reference: referenceEN,
+    introLabel:'LunaV intro', skipIntro:'Skip', replayIntro:'Replay intro',
     app:'3D testing guide', title:'LunaV 3D testing guide',
     description:'Explore the LunaV test room in 3D, from preparing the space and obtaining consent to handling research data and closing the study.',
     home:'LunaV – return to the first step', guide:'Ethics guide', help:'How to use',
